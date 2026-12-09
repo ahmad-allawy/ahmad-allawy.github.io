@@ -194,7 +194,7 @@ $("randomForm").addEventListener("submit", event => {
 
   startQuiz(
     questions,
-    `اختبار عشوائي • ${toArabicNumber(count)} سؤال`,
+    `اختبار عشوائي : ${toArabicNumber(count)} سؤال`,
     "random"
   );
 });

@@ -770,13 +770,16 @@ button:disabled {
     margin-top: 17px
 }
 
+
 .result-screen {
     min-height: 600px;
     display: grid;
     place-items: center;
     position: relative;
-    overflow: hidden
+    overflow: visible;
+    isolation: isolate;
 }
+
 
 .result-card {
     width: min(570px, 100%);
@@ -1527,4 +1530,40 @@ footer {
         animation: none !important;
         transition: none !important;
     }
+}
+
+
+/* =================================
+   CELEBRATION IN FRONT OF RESULT CARD
+================================= */
+
+#resultScreen {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+
+#resultCard {
+    position: relative;
+    z-index: 2;
+}
+
+#confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#confetti .confetti-piece {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Keep result buttons clickable */
+#resultCard button {
+    position: relative;
+    z-index: 4;
 }
